@@ -57,7 +57,12 @@ class CustomAppBar extends GetView<HomeController> {
                 clipBehavior: Clip.none,
                 children: [
                   IconButton(
-                    onPressed: () {Get.find<MainNavigationController>().goToCart();},
+                    onPressed: () {
+                      Get.offAllNamed(
+                        Routes.MAIN_NAVIGATION,
+                        arguments: 2,
+                      );
+                    },
                     icon: const Icon(Icons.shopping_cart_outlined),
                   ),
                   if (controller.cartCount.value > 0)

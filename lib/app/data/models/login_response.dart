@@ -12,13 +12,13 @@ class LoginResponse {
   });
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) {
-    final data = json["data"] ?? {};
+    final data = json["data"] is Map ? json["data"] as Map<String, dynamic> : <String, dynamic>{};
 
     return LoginResponse(
       status: json["status"] ?? false,
       message: json["message"] ?? "",
-      accessToken: data["access_token"] ?? "",
-      tokenType: data["token_type"] ?? "bearer",
+      accessToken: (data["access_token"] ?? json["access_token"] ?? json["token"] ?? "").toString(),
+      tokenType: (data["token_type"] ?? json["token_type"] ?? "bearer").toString(),
     );
   }
 }

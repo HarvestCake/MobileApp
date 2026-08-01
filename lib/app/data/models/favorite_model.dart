@@ -12,8 +12,10 @@ class FavoriteModel {
 
   factory FavoriteModel.fromJson(
       Map<String, dynamic> json) {
+    final rawId = json["id"] ?? json["_id"] ?? "";
+
     return FavoriteModel(
-      id: json["_id"] ?? "",
+      id: rawId.toString(),
 
       product: ProductModel.fromJson(
         json["product"],

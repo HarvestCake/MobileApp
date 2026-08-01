@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -20,7 +22,7 @@ class BannerSlider extends GetView<HomeController> {
             borderRadius: BorderRadius.circular(20),
           ),
           alignment: Alignment.center,
-          child: const Text("No Banner"),
+          child: const Text('No Banner'),
         );
       }
 
@@ -30,68 +32,57 @@ class BannerSlider extends GetView<HomeController> {
             itemCount: controller.banners.length,
             itemBuilder: (_, index, realIndex) {
               final banner = controller.banners[index];
+              final image = banner.image;
+
+              Widget imageWidget;
+              if (image.startsWith('data:image')) {
+                imageWidget = Image.memory(
+                  Uri.parse(image).data!.contentAsBytes(),
+                  fit: BoxFit.cover,
+                );
+              } else if (image.startsWith('http')) {
+                imageWidget = Image.network(image, fit: BoxFit.cover);
+              } else if (File(image).existsSync()) {
+                imageWidget = Image.file(File(image), fit: BoxFit.cover);
+              } else {
+                imageWidget = Container(
+                  color: Colors.grey.shade300,
+                  alignment: Alignment.center,
+                  child: const Icon(Icons.image_not_supported, size: 40),
+                );
+              }
 
               return Container(
                 margin: const EdgeInsets.symmetric(horizontal: 5),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                ),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
                 clipBehavior: Clip.antiAlias,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Image.network(
-                      banner.image,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) {
-                        return Container(
-                          color: Colors.grey.shade300,
-                          alignment: Alignment.center,
-                          child: const Icon(
-                            Icons.image_not_supported,
-                            size: 40,
-                          ),
-                        );
-                      },
-                    ),
-
+                    imageWidget,
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.bottomCenter,
                           end: Alignment.topCenter,
-                          colors: [
-                            Colors.black54,
-                            Colors.transparent,
-                          ],
+                          colors: [Colors.black54, Colors.transparent],
                         ),
                       ),
                     ),
-
                     Positioned(
                       left: 20,
                       bottom: 20,
                       child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             banner.title,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
                           ),
-
                           const SizedBox(height: 5),
-
                           Text(
                             banner.subtitle,
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 14,
-                            ),
+                            style: const TextStyle(color: Colors.white70, fontSize: 14),
                           ),
                         ],
                       ),
@@ -110,26 +101,19 @@ class BannerSlider extends GetView<HomeController> {
               },
             ),
           ),
-
           const SizedBox(height: 12),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              controller.banners.length,
-              (index) => Obx(
-                () => AnimatedContainer(
+          Obx(
+            () => Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                controller.banners.length,
+                (index) => AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 4),
-                  width: controller.currentBanner.value == index
-                      ? 25
-                      : 8,
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  width: controller.currentBanner.value == index ? 25 : 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: controller.currentBanner.value == index
-                        ? AppColors.primary
-                        : Colors.grey.shade400,
+                    color: controller.currentBanner.value == index ? AppColors.primary : Colors.grey.shade400,
                     borderRadius: BorderRadius.circular(20),
                   ),
                 ),

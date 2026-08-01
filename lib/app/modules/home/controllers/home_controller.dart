@@ -98,25 +98,19 @@ class HomeController extends GetxController {
   }
 
   Future<void> search(String keyword) async {
+    selectedCategory.value = null;
     searchText.value = keyword;
 
     if (keyword.trim().isEmpty) {
-
       products.assignAll(
         await productService.getProducts(),
       );
-
       return;
-
     }
 
-
     products.assignAll(
-
       await productService.search(keyword),
-
     );
-
   }
 
   Future<void> changeCategory(
@@ -154,18 +148,22 @@ class HomeController extends GetxController {
     );
   }
   String get displayName {
-  final user = this.user.value;
+    final user = this.user.value;
 
-  if (user == null) {
+    if (user == null) {
+      return "Guest";
+    }
+
+    if (user.name.trim().isNotEmpty) {
+      return user.name;
+    }
+
+    if (user.email.trim().isNotEmpty) {
+      return user.email.split('@')[0];
+    }
+
     return "Guest";
   }
-
-  if (user.name != null && user.name!.trim().isNotEmpty) {
-    return user.name!;
-  }
-
-  return "Guest";
-}
 
   @override
   void onClose() {

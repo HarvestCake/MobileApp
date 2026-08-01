@@ -1,9 +1,12 @@
 import 'package:get/get.dart';
+import 'package:harvest/app/data/models/product_model.dart';
 import 'package:harvest/app/data/services/cart_services.dart';
+import 'package:harvest/app/data/services/product_service.dart';
 import '../../../data/models/cart_model.dart';
 
 class CartController extends GetxController {
   final CartService cartService = CartService();
+  final ProductService productService = ProductService();
 
   final carts = <CartModel>[].obs;
 
@@ -44,6 +47,7 @@ class CartController extends GetxController {
   }
 
   Future<void> addCart(String productId) async {
+    
     await cartService.addToCart(
       productId: productId,
     );
@@ -100,5 +104,16 @@ class CartController extends GetxController {
     total.value = 0;
 
     itemCount.value = 0;
+  }
+
+  Future<ProductModel> getProductById(String productId) async {
+    try {
+      isLoading.value = true;
+
+      final product = await productService.getProduct(productId);
+      return product;
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

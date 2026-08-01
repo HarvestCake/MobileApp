@@ -23,6 +23,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      title: 'Harvest',
+      debugShowCheckedModeBanner: false,
       initialRoute: Routes.LOGIN,
       getPages: AppPages.routes,
     );

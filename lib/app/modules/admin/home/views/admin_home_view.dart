@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:harvest/app/modules/admin/widgets/profile_view.dart';
 import 'package:harvest/app/modules/admin/widgets/dashboard_page.dart';
 import 'package:harvest/app/modules/admin/widgets/banner_page.dart';
 import 'package:harvest/app/modules/admin/widgets/category_page.dart';
 import 'package:harvest/app/modules/admin/widgets/order_page.dart';
 import 'package:harvest/app/modules/admin/widgets/product_page.dart';
 import 'package:harvest/app/modules/admin/widgets/user_page.dart';
-
 import '../controllers/admin_home_controller.dart';
 
 class AdminHomeView extends GetView<AdminHomeController> {
@@ -18,6 +18,7 @@ class AdminHomeView extends GetView<AdminHomeController> {
     const BannerPage(),
     const UserPage(),
     const OrderPage(),
+    const ProfilePage(),
   ];
 
   AdminHomeView({super.key});
@@ -97,6 +98,15 @@ class AdminHomeView extends GetView<AdminHomeController> {
               title: const Text("Orders"),
               onTap: (){
                 controller.changeMenu(5);
+                Get.back();
+              },
+            ),
+            
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text("Profile"),
+              onTap: (){
+                controller.changeMenu(6);
                 Get.back();
               },
             ),

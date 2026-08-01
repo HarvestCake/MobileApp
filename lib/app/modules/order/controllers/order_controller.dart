@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import '../../../data/models/order_model.dart';
 import '../../../data/services/order_services.dart';
 
-class OrderController extends GetxController {
+class UserOrderController extends GetxController {
   final OrderService orderService =
       OrderService();
 

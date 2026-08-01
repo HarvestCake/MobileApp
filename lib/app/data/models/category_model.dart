@@ -10,10 +10,12 @@ class CategoryModel {
   });
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) {
+    final rawId = (json['id'] ?? json['_id'] ?? '').toString().trim();
+
     return CategoryModel(
-      id: json["_id"] ?? "",
-      name: json["name"] ?? "",
-      icon: json["icon"] ?? "",
+      id: rawId,
+      name: (json['name'] ?? '').toString(),
+      icon: (json['icon'] ?? json['image'] ?? '').toString(),
     );
   }
 }

@@ -36,7 +36,7 @@ class FavoriteView extends GetView<FavoriteController> {
           gridDelegate:
               const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            childAspectRatio: .62,
+            childAspectRatio: .48,
             mainAxisSpacing: 18,
             crossAxisSpacing: 18,
           ),

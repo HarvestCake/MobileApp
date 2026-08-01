@@ -27,16 +27,60 @@ class OrderService {
 
     final response = await dio.get("/orders/$userId");
     final payload = response.data;
-    final items = payload is Map ? payload["data"] : payload;
+    final rawItems = _findFirstList(payload);
 
-    if (items is! List) {
-      return [];
+    if (rawItems is List) {
+      return rawItems
+          .whereType<Map>()
+          .map((e) => OrderModel.fromJson(Map<String, dynamic>.from(e)))
+          .toList();
     }
 
-    return items
-        .whereType<Map>()
-        .map((e) => OrderModel.fromJson(Map<String, dynamic>.from(e)))
-        .toList();
+    final rawOrder = _findFirstOrder(payload);
+
+    if (rawOrder is Map) {
+      return [OrderModel.fromJson(Map<String, dynamic>.from(rawOrder))];
+    }
+
+    return [];
+  }
+
+  dynamic _findFirstList(dynamic value) {
+    if (value is List) {
+      return value;
+    }
+
+    if (value is Map) {
+      for (final entry in value.entries) {
+        final nested = _findFirstList(entry.value);
+        if (nested is List) {
+          return nested;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  dynamic _findFirstOrder(dynamic value) {
+    if (value is Map && _isOrderMap(value)) {
+      return value;
+    }
+
+    if (value is Map) {
+      for (final entry in value.entries) {
+        final nested = _findFirstOrder(entry.value);
+        if (nested is Map && _isOrderMap(nested)) {
+          return nested;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  bool _isOrderMap(Map<dynamic, dynamic> map) {
+    return map.containsKey("id") || map.containsKey("_id");
   }
 
   Future<OrderModel> getDetail(String id) async {

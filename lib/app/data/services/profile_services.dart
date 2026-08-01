@@ -20,13 +20,7 @@ class ProfileService {
 
   Future<UserModel?> getProfile() async {
     try {
-      final userId = currentUserId;
-
-      if (userId == null || userId.isEmpty) {
-        return null;
-      }
-
-      final response = await dio.get("/profile/me/$userId");
+      final response = await dio.get("/auth/me");
       final payload = response.data;
       final data = payload is Map
           ? (payload["data"] is Map ? payload["data"] : payload)
@@ -36,9 +30,16 @@ class ProfileService {
         return null;
       }
 
-      return UserModel.fromJson(Map<String, dynamic>.from(data));
+      final user = UserModel.fromJson(Map<String, dynamic>.from(data));
+      storage.write("user", user.toJson());
+      return user;
     } on DioException catch (e) {
       print('DIO ERROR : ${e.response?.data}');
+      // Fallback to locally stored user if auth/me fails
+      final json = storage.read("user");
+      if (json is Map) {
+        return UserModel.fromJson(Map<String, dynamic>.from(json));
+      }
       return null;
     }
   }

@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:harvest/app/data/models/product_model.dart';
+import 'package:harvest/app/data/models/admin/product_model.dart';
 import 'package:harvest/app/data/provider/api_client.dart';
 
 class ProductService {
@@ -30,6 +30,34 @@ class ProductService {
       await dio.delete("/products/$id");
     } on DioException catch (_) {
       // ignore
+    }
+  }
+
+  Future<void> createProduct(FormData formData) async {
+    try {
+      await dio.post(
+        "/products/",
+        data: formData,
+      );
+    } on DioException catch (e) {
+      if (e.response != null) {
+        throw Exception(e.response?.data?.toString() ?? 'Server error');
+      }
+      rethrow;
+    }
+  }
+
+  Future<void> updateProduct(String id, FormData formData) async {
+    try {
+      await dio.put(
+        "/products/$id",
+        data: formData,
+      );
+    } on DioException catch (e) {
+      if (e.response != null) {
+        throw Exception(e.response?.data?.toString() ?? 'Server error');
+      }
+      rethrow;
     }
   }
 }

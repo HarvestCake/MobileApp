@@ -115,11 +115,8 @@ class LoginController extends GetxController {
       final user = await _authService.getMe();
 
       switch (user.role) {
-        case "master_admin":
-          Get.offAllNamed(Routes.MASTER_ADMIN_HOME);
-          break;
-
         case "admin":
+        case "master_admin":
           Get.offAllNamed(Routes.ADMIN_HOME);
           break;
 
@@ -165,6 +162,58 @@ class LoginController extends GetxController {
     storage.remove("email");
 
     Get.offAllNamed(Routes.HOME);
+  }
+
+  Future<bool> forgotPassword(String email) async {
+    if (email.trim().isEmpty) {
+      Get.snackbar(
+        "Error",
+        "Email tidak boleh kosong",
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return false;
+    }
+
+    try {
+      isLoading.value = true;
+      await _authService.forgotPassword(email: email);
+
+      Get.snackbar(
+        "Berhasil",
+        "Instruksi reset password telah dikirim ke email Anda.",
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return true;
+    } on DioException catch (e) {
+      String message = "Permintaan reset password gagal";
+      if (e.response != null) {
+        final data = e.response!.data;
+        if (data is Map<String, dynamic>) {
+          message = data["message"] ?? message;
+        } else {
+          message = data.toString();
+        }
+      } else {
+        message = e.message ?? message;
+      }
+
+      Get.snackbar(
+        "Error",
+        message,
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red.shade100,
+      );
+      return false;
+    } catch (e) {
+      Get.snackbar(
+        "Error",
+        e.toString(),
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   /// ==========================

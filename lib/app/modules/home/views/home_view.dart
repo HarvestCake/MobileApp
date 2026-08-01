@@ -44,9 +44,7 @@ class HomeView extends GetView<HomeController> {
                   const SearchBarWidget(),
 
                   const SizedBox(height: 20),
-
                   const BannerSlider(),
-
                   const SizedBox(height: 25),
 
                   /// CATEGORY
@@ -72,121 +70,81 @@ class HomeView extends GetView<HomeController> {
                   CategoryCard(),
 
                   const SizedBox(height: 30),
-                                    /// ===========================
-                  /// POPULAR PRODUCT
-                  /// ===========================
+                                  
 
+                  const SizedBox(height: 30),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      children: [
-                        Text(
-                          "Popular Products",
-                          style: AppTextStyle.title,
-                        ),
-                        const Spacer(),
-                        TextButton(
-                          onPressed: () {},
-                          child: const Text("See All"),
-                        ),
-                      ],
-                    ),
-                  ),
+                    child: Obx(
+                      () {
+                        final isSearching = controller.searchText.value.isNotEmpty;
+                        final title = isSearching ? 'Search Results' : 'Special Recommendation';
+                        final subtitle = isSearching
+                            ? 'Showing products matching "${controller.searchText.value}"'
+                            : 'Selected items just for you';
 
-                  const SizedBox(height: 15),
-
-                  SizedBox(
-                    height: 310,
-                    child: ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: controller.popularProducts.length,
-                      itemBuilder: (_, index) {
-                        return ProductCard(
-                          product: controller.popularProducts[index],
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(title, style: AppTextStyle.title),
+                            const SizedBox(height: 8),
+                            Text(subtitle, style: AppTextStyle.body.copyWith(color: Colors.grey.shade600)),
+                          ],
                         );
                       },
                     ),
                   ),
 
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 20),
 
-                  /// ===========================
-                  /// NEW ARRIVAL
-                  /// ===========================
-
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      children: [
-                        Text(
-                          "New Arrival",
-                          style: AppTextStyle.title,
-                        ),
-                        const Spacer(),
-                        TextButton(
-                          onPressed: () {},
-                          child: const Text("See All"),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 15),
-
-                  SizedBox(
-                    height: 310,
-                    child: ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: controller.newArrival.length,
-                      itemBuilder: (_, index) {
-                        return ProductCard(
-                          product: controller.newArrival[index],
+                  Obx(
+                    () {
+                      if (controller.products.isEmpty) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                controller.searchText.value.isEmpty
+                                    ? 'Products are being prepared. Check back later.'
+                                    : 'No products found for your search.',
+                                style: AppTextStyle.body.copyWith(color: Colors.grey.shade600),
+                              ),
+                              const SizedBox(height: 30),
+                            ],
+                          ),
                         );
-                      },
-                    ),
-                  ),
+                      }
 
-                  const SizedBox(height: 30),
-
-                  /// ===========================
-                  /// SPECIAL RECOMMENDATION
-                  /// ===========================
-
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Text(
-                      "Special Recommendation",
-                      style: AppTextStyle.title,
-                    ),
-                  ),
-
-                  const SizedBox(height: 15),
-
-                  GridView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: controller.products.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 18,
-                      crossAxisSpacing: 18,
-                      childAspectRatio: .62,
-                    ),
-                    itemBuilder: (_, index) {
-                      return ProductCard(
-                        product: controller.products[index],
+                      return GridView.builder(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: controller.products.length,
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 18,
+                          crossAxisSpacing: 18,
+                          childAspectRatio: 0.43,
+                        ),
+                        itemBuilder: (_, index) {
+                          return ProductCard(
+                            product: controller.products[index],
+                          );
+                        },
                       );
                     },
                   ),
 
                   const SizedBox(height: 30),
-                                    /// ===========================
-                  /// PROMOTION
-                  /// ===========================
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Text(
+                      "Promotion",
+                      style: AppTextStyle.title,
+                    ),
+                  ),
 
                   Container(
                     margin: const EdgeInsets.symmetric(horizontal: 20),

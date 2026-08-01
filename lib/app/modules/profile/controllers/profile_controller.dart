@@ -53,7 +53,7 @@ class ProfileController extends GetxController {
     }
   }
 
-  Future<void> updateProfile() async {
+  Future<bool> updateProfile() async {
     try {
       isLoading.value = true;
 
@@ -69,17 +69,19 @@ class ProfileController extends GetxController {
         "Success",
         "Profile berhasil diperbarui",
       );
+      return true;
     } catch (e) {
       Get.snackbar(
         "Error",
         e.toString(),
       );
+      return false;
     } finally {
       isLoading.value = false;
     }
   }
 
-  Future<void> changePassword(
+  Future<bool> changePassword(
       String oldPassword,
       String newPassword) async {
     try {
@@ -92,11 +94,13 @@ class ProfileController extends GetxController {
         "Success",
         "Password berhasil diubah",
       );
+      return true;
     } catch (e) {
       Get.snackbar(
         "Error",
         e.toString(),
       );
+      return false;
     }
   }
 

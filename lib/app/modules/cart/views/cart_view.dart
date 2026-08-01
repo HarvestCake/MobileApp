@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:harvest/app/data/models/product_model.dart';
 import 'package:harvest/app/modules/main_navigation/controllers/main_navigation_controller.dart';
 import 'package:harvest/app/routes/app_pages.dart';
 
@@ -58,7 +59,13 @@ class CartView extends GetView<CartController> {
                 const SizedBox(height: 30),
 
                 ElevatedButton(
-                  onPressed: () {Get.find<MainNavigationController>().goToHome();},
+                  onPressed: () {
+                    print("Shop Now button pressed");
+                    Get.offAllNamed(
+                      Routes.MAIN_NAVIGATION,
+                      arguments: 0,
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     minimumSize: const Size(180, 50),
@@ -87,156 +94,205 @@ class CartView extends GetView<CartController> {
                 padding: const EdgeInsets.all(20),
                 itemCount: controller.carts.length,
                 itemBuilder: (context, index) {
-  final item = controller.carts[index];
+                  final item = controller.carts[index];
+                  return FutureBuilder<ProductModel>(
+                    future: controller.getProductById(item.product_id),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 18),
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(18),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withOpacity(.12),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: const SizedBox(
+                            height: 120,
+                            child: Center(child: CircularProgressIndicator()),
+                          ),
+                        );
+                      }
 
-  return Container(
-    margin: const EdgeInsets.only(bottom: 18),
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(18),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.grey.withOpacity(.12),
-          blurRadius: 10,
-          offset: const Offset(0, 4),
-        ),
-      ],
-    ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Image.network(
-            item.product.image,
-            width: 90,
-            height: 90,
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) {
-              return Container(
-                width: 90,
-                height: 90,
-                color: Colors.grey.shade200,
-                child: const Icon(Icons.image),
-              );
-            },
-          ),
-        ),
+                      if (snapshot.hasError || !snapshot.hasData) {
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 18),
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(18),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withOpacity(.12),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: const SizedBox(
+                            height: 120,
+                            child: Center(child: Text('Product tidak tersedia')),
+                          ),
+                        );
+                      }
 
-        const SizedBox(width: 14),
+                      final product = snapshot.data!;
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 18),
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(18),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.grey.withOpacity(.12),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Image.network(
+                                product.image,
+                                width: 90,
+                                height: 90,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) {
+                                  return Container(
+                                    width: 90,
+                                    height: 90,
+                                    color: Colors.grey.shade200,
+                                    child: const Icon(Icons.image),
+                                  );
+                                },
+                              ),
+                            ),
 
-        Expanded(
-          child: Column(
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
-            children: [
-              Text(
-                item.product.name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyle.title.copyWith(
-                  fontSize: 16,
-                ),
-              ),
+                            const SizedBox(width: 14),
 
-              const SizedBox(height: 4),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    product.name,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTextStyle.title.copyWith(
+                                      fontSize: 16,
+                                    ),
+                                  ),
 
-              Text(
-                item.product.categoryName,
-                style: AppTextStyle.body.copyWith(
-                  color: Colors.grey,
-                  fontSize: 13,
-                ),
-              ),
+                                  const SizedBox(height: 4),
 
-              const SizedBox(height: 10),
+                                  Text(
+                                    product.categoryName,
+                                    style: AppTextStyle.body.copyWith(
+                                      color: Colors.grey,
+                                      fontSize: 13,
+                                    ),
+                                  ),
 
-              Text(
-                "Rp ${item.product.price.toStringAsFixed(0)}",
-                style: AppTextStyle.title.copyWith(
-                  color: AppColors.primary,
-                ),
-              ),
+                                  const SizedBox(height: 10),
 
-              const SizedBox(height: 12),
+                                  Text(
+                                    "Rp ${product.price.toStringAsFixed(0)}",
+                                    style: AppTextStyle.title.copyWith(
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
 
-              Row(
-                children: [
-                  InkWell(
-                    onTap: () =>
-                        controller.decreaseQty(item),
-                    borderRadius:
-                        BorderRadius.circular(8),
-                    child: Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade200,
-                        borderRadius:
-                            BorderRadius.circular(8),
-                      ),
-                      child: const Icon(
-                        Icons.remove,
-                        size: 18,
-                      ),
-                    ),
-                  ),
+                                  const SizedBox(height: 12),
 
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(
-                      horizontal: 14,
-                    ),
-                    child: Text(
-                      "${item.quantity}",
-                      style: const TextStyle(
-                        fontWeight:
-                            FontWeight.bold,
-                        fontSize: 16,
-                      ),
-                    ),
-                  ),
+                                  Row(
+                                    children: [
+                                      InkWell(
+                                        onTap: () =>
+                                            controller.decreaseQty(item),
+                                        borderRadius:
+                                            BorderRadius.circular(8),
+                                        child: Container(
+                                          width: 32,
+                                          height: 32,
+                                          decoration: BoxDecoration(
+                                            color: Colors.grey.shade200,
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                          ),
+                                          child: const Icon(
+                                            Icons.remove,
+                                            size: 18,
+                                          ),
+                                        ),
+                                      ),
 
-                  InkWell(
-                    onTap: () =>
-                        controller.increaseQty(item),
-                    borderRadius:
-                        BorderRadius.circular(8),
-                    child: Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
-                        borderRadius:
-                            BorderRadius.circular(8),
-                      ),
-                      child: const Icon(
-                        Icons.add,
-                        color: Colors.white,
-                        size: 18,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.symmetric(
+                                          horizontal: 14,
+                                        ),
+                                        child: Text(
+                                          "${item.quantity}",
+                                          style: const TextStyle(
+                                            fontWeight:
+                                                FontWeight.bold,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                      ),
 
-        IconButton(
-          onPressed: () {
-            controller.removeItem(item.id);
-          },
-          icon: const Icon(
-            Icons.delete_outline,
-            color: Colors.red,
-          ),
-        ),
-      ],
-    ),
-  );
-},
+                                      InkWell(
+                                        onTap: () =>
+                                            controller.increaseQty(item),
+                                        borderRadius:
+                                            BorderRadius.circular(8),
+                                        child: Container(
+                                          width: 32,
+                                          height: 32,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.primary,
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                          ),
+                                          child: const Icon(
+                                            Icons.add,
+                                            color: Colors.white,
+                                            size: 18,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            IconButton(
+                              onPressed: () {
+                                controller.removeItem(item.id);
+                              },
+                              icon: const Icon(
+                                Icons.delete_outline,
+                                color: Colors.red,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
             ), 
 
@@ -309,7 +365,7 @@ class CartView extends GetView<CartController> {
                         ),
                       ),
                       onPressed: () {
-                        Get.toNamed(
+                        Get.offNamed(
                           Routes.CHECKOUT,
                           arguments: {
                             'subtotal': controller.subtotal,

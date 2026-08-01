@@ -25,16 +25,18 @@ class ProductModel {
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
-      id: json["_id"] ?? json["id"] ?? "",
-      categoryId: json["category_id"] ?? "",
-      name: json["name"] ?? "",
-      description: json["description"] ?? "",
-      price: json["price"] ?? 0,
-      stock: json["stock"] ?? 0,
-      image: json["image"] ?? "",
-      rating: (json["rating"] ?? 0).toDouble(),
-      isPopular: json["is_popular"] ?? false,
-      isNew: json["is_new"] ?? false,
+      id: json["_id"]?.toString() ?? json["id"]?.toString() ?? "",
+      categoryId: json["category_id"]?.toString() ?? json["categoryId"]?.toString() ?? "",
+      name: json["name"]?.toString() ?? "",
+      description: json["description"]?.toString() ?? "",
+      price: (json["price"] is num) ? (json["price"] as num).toInt() : 0,
+      stock: (json["stock"] is num) ? (json["stock"] as num).toInt() : 0,
+      image: json["image"]?.toString() ?? "",
+      rating: (json["rating"] is num) ? (json["rating"] as num).toDouble() : 0.0,
+      isPopular: json["is_popular"] ?? json["isPopular"] ?? false,
+      isNew: json["is_new"] ?? json["isNew"] ?? false,
     );
   }
+
+  Object? toJson() {}
 }

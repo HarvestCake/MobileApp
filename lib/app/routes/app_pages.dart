@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
+import 'package:harvest/app/modules/address/views/address_page.dart';
+import 'package:harvest/app/modules/address/bindings/address_binding.dart';
 import 'package:harvest/app/modules/admin/home/bindings/admin_home_binding.dart';
 import 'package:harvest/app/modules/admin/home/views/admin_home_view.dart';
-// import 'package:harvest/app/modules/master_admin/home/views/master_admin_home_view.dart';
 
 import '../modules/cart/bindings/cart_binding.dart';
 import '../modules/cart/views/cart_view.dart';
@@ -19,6 +20,8 @@ import '../modules/order/bindings/order_binding.dart';
 import '../modules/order/views/order_view.dart';
 import '../modules/product_detail/bindings/product_detail_binding.dart';
 import '../modules/product_detail/views/product_detail_view.dart';
+import '../modules/admin/product_form/bindings/product_form_bindings.dart';
+import '../modules/admin/product_form/views/product_form_view.dart';
 import '../modules/profile/bindings/profile_binding.dart';
 import '../modules/profile/views/profile_view.dart';
 import '../modules/register/bindings/register_binding.dart';
@@ -95,6 +98,17 @@ class AppPages {
       page: () => AdminHomeView(),
       binding: AdminHomeBinding(),
     ),
+    GetPage(
+      name: Routes.PRODUCT_FORM,
+      page: () => const ProductFormView(),
+      binding: ProductFormBinding(),
+    ),
+    GetPage(
+      name: Routes.ADDRESS,
+      page: () => const AddressView(),
+      binding: AddressBinding(),
+    ),
+
 
     // GetPage(
     //   name: Routes.MASTER_ADMIN_HOME,

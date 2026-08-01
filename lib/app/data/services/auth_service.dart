@@ -17,7 +17,16 @@ class AuthService {
   }) async {
     final response = await dio.post(
       "/auth/login",
-      data: {"email": email, "password": password},
+      data: {
+        "email": email.trim(),
+        "password": password,
+      },
+      options: Options(
+        contentType: Headers.jsonContentType,
+        headers: {
+          'accept': 'application/json',
+        },
+      ),
     );
     print(response.data);
 
@@ -36,19 +45,17 @@ class AuthService {
     }
 
     if (data is! Map<String, dynamic>) {
-      // Try converting to Map if possible
       try {
         final map = Map<String, dynamic>.from(data);
         final login = LoginResponse.fromJson(map);
 
-        storage.write("token", login.accessToken);
-        storage.write("isLogin", true);
-        storage.write("token", login.accessToken);
-        storage.write("isLogin", true);
+        if (login.accessToken.isNotEmpty) {
+          storage.write("token", login.accessToken);
+          storage.write("isLogin", true);
+        }
 
         return login;
       } catch (e) {
-        // ignore: avoid_print
         print(
           'AuthService.login: unexpected response type: ${data.runtimeType}, data: $data',
         );
@@ -61,12 +68,10 @@ class AuthService {
 
     final login = LoginResponse.fromJson(data);
 
-    storage.write("token", login.accessToken);
-
-    storage.write("isLogin", true);
-
-    storage.write("token", login.accessToken);
-    storage.write("isLogin", true);
+    if (login.accessToken.isNotEmpty) {
+      storage.write("token", login.accessToken);
+      storage.write("isLogin", true);
+    }
 
     return login;
   }
@@ -93,6 +98,7 @@ class AuthService {
   Future<void> logout() async {
     storage.remove("token");
     storage.remove("user");
+    storage.remove("isLogin");
   }
 
   /// USER
@@ -122,6 +128,21 @@ class AuthService {
     storage.write("user", user.toJson());
 
     return user;
+  }
+
+  Future<void> forgotPassword({required String email}) async {
+    await dio.post(
+      "/auth/forgot-password",
+      data: {
+        "email": email.trim(),
+      },
+      options: Options(
+        contentType: Headers.jsonContentType,
+        headers: {
+          'accept': 'application/json',
+        },
+      ),
+    );
   }
 
   String? get role {

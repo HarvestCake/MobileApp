@@ -26,7 +26,7 @@ class ProductService {
     );
 
     return ProductModel.fromJson(
-      response.data,
+      response.data["data"],
     );
   }
 
@@ -52,8 +52,9 @@ class ProductService {
 
   Future<List<ProductModel>> search(
       String keyword) async {
+    final encoded = Uri.encodeComponent(keyword.trim());
     final response = await dio.get(
-      "/products/search/$keyword",
+      "/products/search/$encoded",
     );
 
     return (response.data as List)

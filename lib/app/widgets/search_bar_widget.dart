@@ -6,31 +6,47 @@ import 'package:get/get.dart';
 import '../modules/home/controllers/home_controller.dart';
 import '../theme/app_colors.dart';
 
-class SearchBarWidget extends GetView<HomeController> {
+class SearchBarWidget extends StatefulWidget {
   const SearchBarWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    Timer? debounce;
+  State<SearchBarWidget> createState() => _SearchBarWidgetState();
+}
 
+class _SearchBarWidgetState extends State<SearchBarWidget> {
+  Timer? _debounce;
+  HomeController get controller => Get.find<HomeController>();
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String value) {
+    controller.searchText.value = value;
+
+    if (_debounce?.isActive ?? false) {
+      _debounce!.cancel();
+    }
+
+    _debounce = Timer(
+      const Duration(milliseconds: 300),
+      () {
+        controller.search(value);
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: TextField(
         controller: controller.searchController,
-
-        onChanged: (value) {
-          controller.searchText.value = value;
-          if (debounce?.isActive ?? false) {
-            debounce!.cancel();
-          }
-
-          debounce = Timer(
-            const Duration(milliseconds: 500),
-            () {
-              controller.search(value);
-            },
-          );
-        },
+        textInputAction: TextInputAction.search,
+        onChanged: _onSearchChanged,
+        onSubmitted: controller.search,
 
         decoration: InputDecoration(
           hintText: "Search bakery...",

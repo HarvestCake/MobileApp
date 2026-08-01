@@ -7,10 +7,10 @@ class DashboardService {
   final Dio dio = ApiClient().dio;
 
   Future<DashboardModel> getDashboard() async {
-    final response = await dio.get("/dashboard");
+    final response = await dio.get('/dashboard/');
 
     final payload = response.data is Map<String, dynamic>
-        ? (response.data["data"] ?? response.data)
+        ? (response.data['data'] ?? response.data)
         : response.data;
 
     return DashboardModel.fromJson(payload);

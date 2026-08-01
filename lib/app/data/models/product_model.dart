@@ -35,32 +35,19 @@ class ProductModel {
     required this.isFavorite,
   });
 
-  factory ProductModel.fromJson(
-      Map<String, dynamic> json) {
-    return ProductModel(
-      id: json["_id"] ?? "",
-
-      name: json["name"] ?? "",
-
-      description: json["description"] ?? "",
-
-      image: json["image"] ?? "",
-
-      price: (json["price"] as num).toDouble(),
-
-      oldPrice: json["old_price"] == null
-          ? null
-          : (json["old_price"] as num).toDouble(),
-
-      rating: (json["rating"] ?? 5).toDouble(),
-
-      stock: json["stock"] ?? 0,
-
-      categoryId: json["category_id"] ?? "",
-
-      categoryName: json["category_name"] ?? "",
-
-      isFavorite: json["is_favorite"] ?? false,
-    );
-  }
+  factory ProductModel.fromJson(Map<String, dynamic> json) {
+  return ProductModel(
+    id: json["id"]?.toString() ?? "",
+    name: json["name"] ?? "",
+    description: json["description"] ?? "",
+    image: json["image"] ?? "",
+    price: (json["price"] as num?)?.toDouble() ?? 0,
+    oldPrice: (json["old_price"] as num?)?.toDouble(),
+    rating: (json["rating"] as num?)?.toDouble() ?? 0,
+    stock: (json["stock"] as num?)?.toInt() ?? 0,
+    categoryId: json["category_id"] ?? "",
+    categoryName: json["category_name"] ?? "",
+    isFavorite: json["is_favorite"] ?? false,
+  );
+}
 }

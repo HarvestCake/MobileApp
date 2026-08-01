@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:harvest/app/routes/app_pages.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_text_style.dart';
@@ -93,58 +94,36 @@ class ProfileView extends GetView<ProfileController> {
                 ),
                 child: Column(
                   children: [
-                                        _buildMenuTile(
+                      _buildMenuTile(
                       icon: Icons.person_outline,
                       title: "Edit Profile",
-                      onTap: () {},
+                      onTap: () {
+                        // Get.toNamed(Routes.EDIT_PROFILE);
+                      },
                     ),
 
                     _buildMenuTile(
                       icon: Icons.location_on_outlined,
                       title: "Shipping Address",
-                      onTap: () {},
-                    ),
-
-                    _buildMenuTile(
-                      icon: Icons.shopping_bag_outlined,
-                      title: "My Orders",
-                      onTap: () {},
+                      onTap: () {
+                          Get.toNamed(Routes.ADDRESS);
+                      },
                     ),
 
                     _buildMenuTile(
                       icon: Icons.favorite_border,
                       title: "My Favorites",
-                      onTap: () {},
-                    ),
-
-                    _buildMenuTile(
-                      icon: Icons.notifications_none,
-                      title: "Notifications",
-                      onTap: () {},
+                      onTap: () {
+                        Get.toNamed(Routes.FAVORITE);
+                      },
                     ),
 
                     _buildMenuTile(
                       icon: Icons.lock_outline,
                       title: "Change Password",
-                      onTap: () {},
-                    ),
+                      onTap: () {
 
-                    _buildMenuTile(
-                      icon: Icons.help_outline,
-                      title: "Help Center",
-                      onTap: () {},
-                    ),
-
-                    _buildMenuTile(
-                      icon: Icons.privacy_tip_outlined,
-                      title: "Privacy Policy",
-                      onTap: () {},
-                    ),
-
-                    _buildMenuTile(
-                      icon: Icons.star_border,
-                      title: "Rate App",
-                      onTap: () {},
+                      },
                     ),
 
                     const Divider(height: 30),

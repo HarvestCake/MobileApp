@@ -3,7 +3,7 @@ import 'product_model.dart';
 class CartModel {
   final String id;
 
-  final ProductModel product;
+  final String product_id;
 
   final int quantity;
 
@@ -11,19 +11,19 @@ class CartModel {
 
   CartModel({
     required this.id,
-    required this.product,
+    required this.product_id,
     required this.quantity,
     required this.subtotal,
   });
 
   factory CartModel.fromJson(
       Map<String, dynamic> json) {
-    return CartModel(
-      id: json["_id"] ?? "",
+    final rawId = json["id"] ?? json["_id"] ?? "";
 
-      product: ProductModel.fromJson(
-        json["product"],
-      ),
+    return CartModel(
+      id: rawId.toString(),
+
+      product_id: json["product_id"] ?? json["product"]["id"] ?? "",
 
       quantity: json["quantity"],
 

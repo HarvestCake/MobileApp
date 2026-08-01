@@ -18,6 +18,9 @@ abstract class Routes {
   static const FAVORITE = _Paths.FAVORITE;
   static const ADMIN_HOME = _Paths.ADMIN_HOME;
   static const MASTER_ADMIN_HOME = _Paths.MASTER_ADMIN_HOME;
+  static const ADD_PRODUCT = _Paths.ADD_PRODUCT;
+  static const PRODUCT_FORM = _Paths.PRODUCT_FORM;
+  static const ADDRESS = _Paths.ADDRESS;
 }
 
 abstract class _Paths {
@@ -29,10 +32,13 @@ abstract class _Paths {
   static const LOGIN = '/login';
   static const ORDER = '/order';
   static const PRODUCT_DETAIL = '/product-detail';
+  static const PRODUCT_FORM = '/product-form';
   static const PROFILE = '/profile';
   static const REGISTER = '/register';
   static const MAIN_NAVIGATION = '/main-navigation';
   static const FAVORITE = '/favorite';
   static const ADMIN_HOME = '/admin-home';
   static const MASTER_ADMIN_HOME = '/master-admin-home';
+  static const ADD_PRODUCT = '/add-product';
+  static const ADDRESS = '/address';
 }
